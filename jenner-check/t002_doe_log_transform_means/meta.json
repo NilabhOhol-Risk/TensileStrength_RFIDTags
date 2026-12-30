@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_doe_log_transform_means",
+  "source_file": "DOE_Project Codes.sas",
+  "source_blob_sha": "1d387dd48d5d2511a99db2a3a0c4870d424577b4",
+  "source_commit": "09e4ce4dee56b11b54e2a0500dfb976fcc01c271",
+  "notes": "log10 transform, PROC SORT, PROC MEANS and interaction-plot GPLOT as written, with the CARDS data step and axis statements from the top of the script; a lone ';' line added after the CARDS block."
+}
