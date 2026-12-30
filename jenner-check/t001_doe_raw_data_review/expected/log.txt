@@ -1,0 +1,53 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          title 'Compression Test Experiment';
+5          data compression;
+6          input stress tag reinf tc;
+7          CARDS;
+48         ;
+49
+
+NOTE: The data set WORK.COMPRESSION has 40 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50         proc print;
+51
+52         label stress = 'Compressive Stress';
+53         label tag = 'Tag modification Levels';
+54         label reinf = 'Reinforcement Type';
+55         label tc = 'Treatment Combination';
+56
+57         /* Raw data Plot*/
+58         /*goptions reset=all;*/
+59         axis1 label=(angle = 90);
+60         axis2 offset=(5,5) minor=none;
+61         symbol1 v=square c=black; symbol2 v=plus c= black;
+62         proc gplot data = compression;
+
+NOTE: There were 40 observations read from the data set WORK.COMPRESSION.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63         plot stress*tag=reinf / vaxis=axis1 haxis=axis2;
+64         proc univariate data=compression plot; /*box plot*/
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+65         var stress;
+66         by tc;
+67
+NOTE: There were 40 observations read from the data set WORK.COMPRESSION.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.38 seconds
+      cpu time            0.38 seconds
+      
+

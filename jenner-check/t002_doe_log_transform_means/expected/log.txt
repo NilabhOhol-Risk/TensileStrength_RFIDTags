@@ -1,0 +1,84 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          title 'Compression Test Experiment';
+5          data compression;
+6          input stress tag reinf tc;
+7          CARDS;
+48         ;
+49
+
+NOTE: The data set WORK.COMPRESSION has 40 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50         axis1 label=(angle = 90);
+51         axis2 offset=(5,5) minor=none;
+52         /*Transformations*/
+53         data compression2; set compression;
+54         logY =log10(stress);
+55
+56
+57         /*Log Transformation Used hereafter*/
+58
+59         /*Analysis of Variance*/
+60         /*Interaction Plots*/
+61
+62
+63         proc sort data=compression2; by tag reinf;
+
+NOTE: There were 40 observations read from the data set WORK.COMPRESSION.
+NOTE: The data set WORK.COMPRESSION2 has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64         proc means data = compression2 noprint mean var;
+NOTE: There were 40 observations read from the data set WORK.COMPRESSION2.
+NOTE: The data set WORK.COMPRESSION2 has 40 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65         var logY; by tag reinf;
+66         output out=compressionout2 mean=avgY var=varY;
+67         proc print;
+NOTE: There were 40 observations read from the data set WORK.COMPRESSION2.
+NOTE: The data set WORK.COMPRESSIONOUT2 has 8 observations and 6 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68         var tag reinf avgY varY;
+69         symbol1 v=square i=join c=black;
+70         symbol2 v=plus i=join c=black;
+71         symbol3 v=circle i=join c=black;
+72         proc gplot data=compressionout2;
+
+NOTE: There were 8 observations read from the data set WORK.COMPRESSIONOUT2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73         plot avgY*tag=reinf/ vaxis=axis1 haxis=axis2;
+74         proc print;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+75
+
+NOTE: There were 8 observations read from the data set WORK.COMPRESSIONOUT2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

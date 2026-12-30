@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T06:17:03.687710Z",
+  "_captured_run_id": "r_c3df4b900b0448ddbc1556b2c06aa54c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.COMPRESSION has 40 observations and 4 variables.",
+    "NOTE: There were 40 observations read from the data set WORK.COMPRESSION."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_doe_raw_data_review",
+  "source_file": "DOE_Project Codes.sas",
+  "source_blob_sha": "1d387dd48d5d2511a99db2a3a0c4870d424577b4",
+  "source_commit": "09e4ce4dee56b11b54e2a0500dfb976fcc01c271",
+  "notes": "Compression data step, PROC PRINT, GPLOT of stress by tag and UNIVARIATE by treatment combination, as written; a lone ';' line added after the CARDS block to end the data lines."
+}
